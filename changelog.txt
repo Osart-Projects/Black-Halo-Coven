@@ -1,3 +1,10 @@
+Version 1.0.8
+
+- Updated compatibility metadata for Starsector 0.98.5a-RC10.
+- Updated Raid Iant test-bounty acceptance for MagicLib 1.6.4.
+- Rebuilt all campaign and battle scripts against the new game API, MagicLib 1.6.4 and Nexerelin 0.12.3d.
+- Added recovered Java sources and reproducible build and compatibility checks.
+
 Version 1.0.7
 
 - Fixed the BHC Radiant hull, weapon slots, and loadout; increased shield coverage to 360 degrees.
