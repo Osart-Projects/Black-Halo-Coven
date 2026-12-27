@@ -1,5 +1,7 @@
 Version 1.0.8
 
+- Fixed missing character-creation portraits by adding the new player_male/player_female pools.
+
 - Updated compatibility metadata for Starsector 0.98.5a-RC10.
 - Updated Raid Iant test-bounty acceptance for MagicLib 1.6.4.
 - Rebuilt all campaign and battle scripts against the new game API, MagicLib 1.6.4 and Nexerelin 0.12.3d.

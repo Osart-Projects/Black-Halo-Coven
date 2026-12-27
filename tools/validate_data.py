@@ -119,6 +119,10 @@ def validate(mod, core):
         for key in ('knownFighters','priorityFighters','fighterSellFrequency'):
             entries = f.get(key, {})
             for wid in (entries if key == 'fighterSellFrequency' else entries.get('fighters', [])): check(wid in wings, f'{p.name}/{key}: unknown wing {wid}')
+    player_portraits = load(mod / 'data/world/factions/player.faction').get('portraits', {})
+    for gender in ('male', 'female'):
+        check(bool(player_portraits.get('player_' + gender)), f'player.faction: missing player_{gender} portraits')
+        check(set(player_portraits.get('standard_' + gender, [])) <= set(player_portraits.get('player_' + gender, [])), f'player.faction: player_{gender} omits existing mod portraits')
     roles = load(mod / 'data/world/factions/default_ship_roles.json')
     for entries in roles.values():
         for vid in entries: check(vid in variants, f'ship roles: unknown variant {vid}')

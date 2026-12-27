@@ -9,7 +9,7 @@ Compatibility update for **Starsector 0.98.5a-RC10** (the version identified in 
 3. Replace the old Black Halo Coven folder in `mods` with the `Black Halo Coven` folder from the ZIP. Keep a backup of your saves before moving a campaign between game versions.
 4. Enable the mod in the launcher.
 
-The game supplies the new crew salary and D-mod repair defaults for the existing ship table. No salary or repair-cost overrides, ship stats, assets, IDs or bounty rewards were changed in this update.
+The game supplies the new crew salary and D-mod repair defaults for the existing ship table. No salary or repair-cost overrides, ship stats, assets, IDs or bounty rewards were changed in this update. The player faction overlay registers the existing 40 male and 30 female portrait choices in the new player_male/player_female creation pools while retaining their standard pools.
 
 ## Build
 

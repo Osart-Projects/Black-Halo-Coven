@@ -68,6 +68,7 @@ def main():
             shutil.copytree(content / dirname, stage / dirname)
     for name in ('mod_info.json','black_halo_coven.version','changelog.txt','README.md'):
         shutil.copy2(ROOT / name, stage / name)
+    shutil.copy2(ROOT / 'data/world/factions/player.faction', stage / 'data/world/factions/player.faction')
     (stage / 'jars').mkdir(exist_ok=True)
     shutil.copy2(jar, stage / 'jars/BlackHaloCoven.jar')
     shutil.copytree(ROOT / 'src', stage / 'src', dirs_exist_ok=True)
