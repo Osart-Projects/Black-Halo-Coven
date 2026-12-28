@@ -1,0 +1,24 @@
+{
+  "id": "black_halo_coven",
+  "name": "Black Halo Coven",
+  "author": "Osart",
+  "version": "1.0.8",
+  "description": "Black Halo Coven adds a Midline faction devoted to technological Ascension and deliberate human self-perfection, with custom ships, portraits, faction systems, contacts, music, and Nexerelin support. Version 1.0.8 updates the mod for Starsector 0.98.5a-RC10.",
+  "gameVersion": "0.98.5a-RC10",
+  "totalConversion": false,
+  "jars": [
+    "jars/BlackHaloCoven.jar"
+  ],
+  "dependencies": [
+    {
+      "id": "nexerelin",
+      "name": "Nexerelin"
+    },
+    {
+      "id": "MagicLib",
+      "name": "MagicLib",
+      "version": "1.6.4"
+    }
+  ],
+  "modPlugin": "blackhalo.BHCContentPlugin"
+}
