@@ -8,6 +8,6 @@
     "patch": 8
   },
   "starsectorVersion": "0.98.5a-RC10",
-  "directDownloadURL": "https://github.com/Osart-Projects/Black-Halo-Coven/raw/refs/heads/main/Black.Halo.Coven.zip",
+  "directDownloadURL": "https://github.com/Osart-Projects/Black-Halo-Coven/releases/latest/download/Black.Halo.Coven.zip",
   "changelogURL": "https://raw.githubusercontent.com/Osart-Projects/Black-Halo-Coven/main/changelog.txt"
 }

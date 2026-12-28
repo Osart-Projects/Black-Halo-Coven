@@ -6,7 +6,7 @@ Black Halo Coven adds a Midline faction devoted to technological Ascension and d
 
 ## Download
 
-[Download Black Halo Coven](https://github.com/Osart-Projects/Black-Halo-Coven/raw/refs/heads/main/Black.Halo.Coven.zip) · [Release notes](RELEASE_NOTES.md) · [Changelog](changelog.txt)
+[Download Black Halo Coven](https://github.com/Osart-Projects/Black-Halo-Coven/releases/latest/download/Black.Halo.Coven.zip) · [Release notes](RELEASE_NOTES.md) · [Changelog](changelog.txt)
 
 ## Version 1.0.8
 
@@ -29,4 +29,4 @@ Replace the old folder rather than merging it, because portrait filenames were u
 
 ## In-game update checking
 
-Version Checker uses [black_halo_coven.version](black_halo_coven.version) for the version number and the direct download URL. The stable download URL above points directly to the install ZIP stored in this repository.
+Version Checker uses [black_halo_coven.version](black_halo_coven.version) for the version number and the direct download URL. The stable download URL above points to Black.Halo.Coven.zip in the latest published release.

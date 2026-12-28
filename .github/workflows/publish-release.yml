@@ -1,0 +1,50 @@
+name: Publish Black Halo Coven release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'release-assets/**'
+      - '.github/workflows/publish-release.yml'
+      - 'SHA256SUMS'
+      - 'RELEASE_NOTES.md'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-black-halo-coven-1.0.8
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release files
+        uses: actions/checkout@v4
+      - name: Assemble and verify install archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat release-assets/Black.Halo.Coven.zip.part01 release-assets/Black.Halo.Coven.zip.part02 release-assets/Black.Halo.Coven.zip.part03 > Black.Halo.Coven.zip
+          sha256sum --check SHA256SUMS
+          unzip -tq Black.Halo.Coven.zip
+          python3 - <<'PY'
+          import json, zipfile
+          with zipfile.ZipFile('Black.Halo.Coven.zip') as archive:
+              info = json.loads(archive.read('Black Halo Coven/mod_info.json'))
+              version = json.loads(archive.read('Black Halo Coven/black_halo_coven.version'))
+              assert info['version'] == '1.0.8'
+              assert info['gameVersion'] == '0.98.5a-RC10'
+              assert version['modVersion'] == {'major': 1, 'minor': 0, 'patch': 8}
+              assert version['starsectorVersion'] == '0.98.5a-RC10'
+          PY
+      - name: Publish version 1.0.8
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if gh release view 1.0.8 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload 1.0.8 Black.Halo.Coven.zip --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit 1.0.8 --repo "$GITHUB_REPOSITORY" --title 'Black Halo Coven 1.0.8 — Starsector 0.98.5a-RC10' --notes-file RELEASE_NOTES.md --latest
+          else
+            gh release create 1.0.8 Black.Halo.Coven.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Black Halo Coven 1.0.8 — Starsector 0.98.5a-RC10' --notes-file RELEASE_NOTES.md --latest
+          fi
